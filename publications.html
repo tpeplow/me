@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tom Peplow — Writing &amp; Talks, 2020–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F7F8;      /* cool mist */
+    --ink:#0F2430;        /* deep-water ink */
+    --ink-soft:#3C5563;
+    --lake:#0B7285;       /* deep teal */
+    --current:#1098AD;    /* light teal */
+    --buoy:#C2571A;       /* copper marker */
+    --line:#C7D6DB;
+    --card:#FFFFFF;
+    --mono:'IBM Plex Mono',monospace;
+    --display:'Archivo',sans-serif;
+    --body:'Newsreader',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:1.075rem;
+    line-height:1.65;
+  }
+  a{color:var(--lake);text-decoration:none;border-bottom:1px solid rgba(11,114,133,.35);transition:border-color .15s ease,color .15s ease}
+  a:hover{color:var(--buoy);border-color:var(--buoy)}
+  a:focus-visible{outline:2px solid var(--buoy);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+  /* ---------- hero ---------- */
+  header{padding:88px 0 64px;position:relative;overflow:hidden}
+  header::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--line);
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--lake);display:flex;align-items:center;gap:12px;margin-bottom:26px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--lake)}
+  h1{
+    font-family:var(--display);font-weight:900;
+    font-size:clamp(2.6rem,6.4vw,4.6rem);
+    line-height:1.02;letter-spacing:-.02em;max-width:15ch;
+  }
+  h1 .tint{color:var(--lake)}
+  .lede{
+    max-width:62ch;margin-top:28px;font-size:1.16rem;color:var(--ink-soft);
+  }
+  .lede strong{color:var(--ink);font-weight:500}
+  .index-line{
+    margin-top:34px;font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);
+    display:flex;gap:0;flex-wrap:wrap;
+  }
+  .index-line span{padding:6px 14px;border:1px solid var(--line);border-right:none}
+  .index-line span:last-child{border-right:1px solid var(--line)}
+  .index-line b{color:var(--buoy);font-weight:500}
+
+  /* ---------- timeline ---------- */
+  main{padding:24px 0 40px}
+  .era{padding-top:64px}
+  .era-head{
+    display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;
+    padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:8px;
+  }
+  .era-num{font-family:var(--mono);font-size:.8rem;color:var(--buoy);letter-spacing:.1em}
+  .era-title{font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.01em}
+  .era-span{font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);margin-left:auto}
+  .era-intro{max-width:66ch;color:var(--ink-soft);padding:16px 0 8px;font-size:1.05rem}
+
+  .entries{position:relative;margin-top:18px}
+  .entries::before{ /* the depth-gauge spine */
+    content:"";position:absolute;top:0;bottom:0;left:118px;width:1px;background:var(--line);
+  }
+  .entry{
+    position:relative;display:grid;grid-template-columns:96px 1fr;gap:46px;
+    padding:34px 0;
+  }
+  .entry + .entry{border-top:1px dashed var(--line)}
+  .when{
+    font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);
+    text-align:right;padding-top:6px;line-height:1.5;
+  }
+  .when b{display:block;color:var(--ink);font-weight:500;font-size:.92rem}
+  .entry::after{ /* tick on the gauge */
+    content:"";position:absolute;left:114px;top:44px;width:9px;height:9px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--lake);
+  }
+  .entry.milestone::after{background:var(--buoy);border-color:var(--buoy)}
+
+  .what h3{
+    font-family:var(--display);font-weight:700;font-size:1.32rem;line-height:1.25;letter-spacing:-.01em;
+  }
+  .what h3 a{color:inherit;border-bottom-color:transparent}
+  .what h3 a:hover{color:var(--lake);border-bottom-color:rgba(11,114,133,.35)}
+  .meta{
+    font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--lake);margin:8px 0 12px;
+  }
+  .meta .sep{color:var(--line);padding:0 6px}
+  .what p{max-width:64ch;color:var(--ink-soft)}
+  .what p + p{margin-top:10px}
+  .what p strong{color:var(--ink);font-weight:500}
+
+  .pull{
+    margin:18px 0 4px;padding:4px 0 4px 20px;border-left:3px solid var(--buoy);
+    font-size:1.28rem;line-height:1.4;font-style:italic;color:var(--ink);max-width:30ch;
+  }
+  .pull small{
+    display:block;margin-top:8px;font-family:var(--mono);font-style:normal;
+    font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
+  }
+
+  figure{margin:20px 0 4px;max-width:640px}
+  figure img{
+    width:100%;height:auto;display:block;border:1px solid var(--line);
+    box-shadow:0 10px 30px rgba(15,36,48,.08);
+  }
+  figcaption{
+    font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin-top:10px;letter-spacing:.03em;
+  }
+
+  .video{
+    position:relative;width:100%;max-width:680px;aspect-ratio:16/9;margin:20px 0 4px;
+    border:1px solid var(--line);box-shadow:0 10px 30px rgba(15,36,48,.10);background:#000;
+  }
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0 4px}
+  .video-grid .video{margin:0;max-width:none}
+  .vlabel{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-soft);margin-top:8px;
+  }
+
+  .badge{
+    display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+    color:#fff;background:var(--buoy);padding:4px 10px;margin-bottom:12px;
+  }
+
+  /* ---------- footer ---------- */
+  footer{border-top:2px solid var(--ink);margin-top:80px;padding:44px 0 72px}
+  footer .fgrid{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:baseline}
+  footer .name{font-family:var(--display);font-weight:900;font-size:1.4rem}
+  footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;font-family:var(--mono);font-size:.82rem;margin-left:auto}
+  footer p{margin-top:18px;font-family:var(--mono);font-size:.74rem;color:var(--ink-soft)}
+
+  @media (max-width:720px){
+    header{padding:56px 0 44px}
+    .entries::before{left:6px}
+    .entry{grid-template-columns:1fr;gap:8px;padding-left:28px}
+    .entry::after{left:2px;top:10px}
+    .when{text-align:left;padding-top:0}
+    .when b{display:inline;margin-right:8px}
+    .era-span{margin-left:0;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Selected writing, talks &amp; films · 2020 – 2026</div>
+    <h1>Making complex data <span class="tint">simple</span>, in public.</h1>
+    <p class="lede">Six years of published thinking from <strong>Tom Peplow</strong> — from building one of the first hyperscale actuarial cloud platforms at Milliman, through betting early on Microsoft Fabric, to now building <strong>OneLake</strong>, the open, unified data lake at the heart of Fabric. Read in order, it's one continuous argument: <strong>free the data, and the experts — and their AI agents — will do the rest.</strong></p>
+    <div class="index-line">
+      <span><b>15</b>&nbsp;publications</span>
+      <span><b>4</b>&nbsp;films</span>
+      <span><b>3</b>&nbsp;chapters</span>
+      <span><b>1</b>&nbsp;industry award</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ CHAPTER 01 ============ -->
+  <section class="era">
+    <div class="era-head">
+      <span class="era-num">CH. 01</span>
+      <h2 class="era-title">Engineering meets actuarial science</h2>
+      <span class="era-span">2020 – 2022 · Milliman</span>
+    </div>
+    <p class="era-intro">A software engineer's field notes from inside a 75-year-old actuarial firm: translating continuous delivery, lean manufacturing, and cloud economics into the language of a profession built on managing risk.</p>
+
+    <div class="entries">
+
+      <div class="entry">
+        <div class="when"><b>Apr 2020</b>Milliman Insight<br>with Neil Rees</div>
+        <div class="what">
+          <h3><a href="https://us.milliman.com/en/insight/donating-spare-computing-capacity-to-help-with-covid19" target="_blank" rel="noopener">Donating spare computing capacity to help with COVID-19</a></h3>
+          <div class="meta">Essay <span class="sep">/</span> Cloud computing for good</div>
+          <p>In the first weeks of the pandemic, Tom and team pointed Milliman's idle actuarial compute at Folding@home, simulating the protein dynamics behind disease research. A small piece, but a telling one: when you run one of the world's largest cloud compute grids, spare CPU cycles are a resource you can give away.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>May 2020</b>The Actuary Magazine</div>
+        <div class="what">
+          <h3><a href="https://www.theactuarymagazine.org/actuarial-systems-evolution/" target="_blank" rel="noopener">Actuarial systems evolution</a></h3>
+          <div class="meta">Feature <span class="sep">/</span> Society of Actuaries</div>
+          <p>A software engineer's history of actuarial technology — from mainframe to desktop to cloud — and the case for domain-specific languages that let actuaries innovate inside a controlled framework. Six years later this piece became the foundation for Tom's 2026 essay on DSLs in the age of AI, bookending the arc of this entire page.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>Sep 2020</b>The Actuary Magazine<br>with Corey Grigg</div>
+        <div class="what">
+          <h3><a href="https://www.theactuarymagazine.org/data-innovation-and-opportunity/" target="_blank" rel="noopener">Data, Innovation and Opportunity</a></h3>
+          <div class="meta">Feature <span class="sep">/</span> Modernization strategy</div>
+          <p>Why investments in modernization unlock business value in unexpected places — an early articulation of the idea that actuarial data is an underused strategic asset, not just a regulatory by-product.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>Jun 2022</b>Milliman Insight</div>
+        <div class="what">
+          <h3><a href="https://us.milliman.com/en/insight/regulated-software-continuous-delivery" target="_blank" rel="noopener">Regulated software — continuous delivery to the risk-averse</a></h3>
+          <div class="meta">Essay <span class="sep">/</span> DevOps in regulated industries</div>
+          <p>The definitive statement of Tom's core craft: shipping software several times a day to an industry that upgrades once a year. It's full of war stories — including tracing a multi-million-dollar result change down to floating-point behavior on a new Haswell processor — and lands on a thesis about people, not pipelines.</p>
+          <blockquote class="pull">"Transformation happens by building empathy for the customers and solving their problems."<small>— from the article</small></blockquote>
+          <figure>
+            <img src="https://media.milliman.com/v1/media/edge/images/millimaninc5660-milliman6442-prod27d5-0001/media/Milliman/Images/2022-articles/6-3-22_regulated_software.png" alt="Screenshot of Integrate's calculation engine version selector" loading="lazy" onerror="this.parentElement.style.display='none'">
+            <figcaption>Fig. 1 from the article — "just a drop-down box," backed by a microservices refactor that let actuaries control exactly which calculation engine produces their financial results.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>Aug 2022</b>Milliman Insight</div>
+        <div class="what">
+          <h3><a href="https://us.milliman.com/en/insight/financial-modeling-going-faster-together" target="_blank" rel="noopener">Financial modeling — going fast together</a></h3>
+          <div class="meta">Essay <span class="sep">/</span> Lean principles</div>
+          <p>With actuarial talent scarce, Tom argues insurers should borrow from lean manufacturing — tight feedback loops, small batches, flow over utilization — to accelerate the digital transformation of the risk function.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 02 ============ -->
+  <section class="era">
+    <div class="era-head">
+      <span class="era-num">CH. 02</span>
+      <h2 class="era-title">The Fabric bet</h2>
+      <span class="era-span">2023 – 2024 · Milliman × Microsoft</span>
+    </div>
+    <p class="era-intro">Integrate wins cloud solution of the year — and rather than defend the platform he built, Tom publicly evaluates disrupting it with a brand-new Microsoft technology called Fabric. This chapter is the bet that led to Redmond.</p>
+
+    <div class="entries">
+
+      <div class="entry milestone">
+        <div class="when"><b>2023</b>InsuranceERM<br>Annual Awards</div>
+        <div class="what">
+          <span class="badge">Award</span>
+          <h3><a href="https://www.insuranceerm.com/content/awards/insuranceerm-annual-awards-2023-americas/winners/cloud-technology-solution-of-the-year-millimans-integrate.html" target="_blank" rel="noopener">Cloud technology solution of the year: Milliman's Integrate</a></h3>
+          <div class="meta">Industry recognition <span class="sep">/</span> Americas</div>
+          <p>The platform Tom's organization transformed from a desktop app into a cloud-native SaaS collects the industry's top honor — cited for sustained growth, successful client implementations, and significant upgrades. Modeling usage grew from 7,600 CPU-years in 2018 to 20,000 in 2022; the data platform grew 1,150% over the same period.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>Feb 2023</b>Milliman Insight<br>with K. Maciejewski<br>&amp; P. Miehé</div>
+        <div class="what">
+          <h3><a href="https://www.milliman.com/en/insight/life-insurance-modeling-platforms-changing-landscape" target="_blank" rel="noopener">Life insurance modeling platforms: Changing landscape</a></h3>
+          <div class="meta">Feature <span class="sep">/</span> Platform strategy</div>
+          <p>A clear-eyed survey of the modeling platform market at an inflection point — how insurers should navigate change processes that are complex, and not without risk.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>Jul 2023</b>endjin<br>Decision Makers Guide<br>3-part film series</div>
+        <div class="what">
+          <h3><a href="https://endjin.com/what-we-think/talks/decision-makers-guide-to-microsoft-fabric-hedging-your-fabric-bet" target="_blank" rel="noopener">Decision Maker's Guide to Microsoft Fabric</a></h3>
+          <div class="meta">Interview series <span class="sep">/</span> with Ian Griffiths &amp; Ed Freeman</div>
+          <p>Six weeks after Fabric's public debut, endjin launched its Decision Makers series with Tom as the inaugural guest — a candid, three-part assessment of whether Fabric could out-solve a decade of bespoke Azure engineering. His verdict on the piece that mattered most became something of a catchphrase:</p>
+          <blockquote class="pull">"OneLake is huge."<small>— two years before he joined the OneLake team</small></blockquote>
+          <div class="video-grid">
+            <div>
+              <div class="video"><iframe src="https://www.youtube.com/embed/9kd_cekeBbM" title="Hedging your Fabric Bet" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+              <div class="vlabel">Part 1 · Hedging your Fabric bet · 18 min</div>
+            </div>
+            <div>
+              <div class="video"><iframe src="https://www.youtube.com/embed/8njSIrbG4Rg" title="Microsoft Fabric and Generative AI" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+              <div class="vlabel">Part 2 · Fabric &amp; generative AI · 9 min</div>
+            </div>
+            <div>
+              <div class="video"><iframe src="https://www.youtube.com/embed/bNegeu0Ytmo" title="The Pace of Innovation" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+              <div class="vlabel">Part 3 · The pace of innovation · 12 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>Jul 2023</b>endjin<br>3-part written series</div>
+        <div class="what">
+          <h3><a href="https://endjin.com/what-we-think/talks/decision-makers-guide-to-microsoft-fabric-hedging-your-fabric-bet" target="_blank" rel="noopener">Hedging your Fabric Bet — the written series</a></h3>
+          <div class="meta">Analysis <span class="sep">/</span> with Ian Griffiths &amp; Ed Freeman</div>
+          <p>The companion written analysis to the films: how Fabric would impact Integrate's strategic roadmap, why open table formats (Delta, Iceberg) turn platform bets into reversible decisions, and how to hedge a technology bet without building to the lowest common denominator.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>Sep 2023</b>Critical Point<br>podcast, ep. 50<br>with R. Eaton, H. Leida<br>&amp; C. Grigg</div>
+        <div class="what">
+          <h3><a href="https://www.milliman.com/en/insight/critical-point-50-artificial-intelligence-insurance-value-chain" target="_blank" rel="noopener">AI's impact on the insurance value chain</a></h3>
+          <div class="meta">Podcast <span class="sep">/</span> Milliman Critical Point</div>
+          <p>Months into the generative-AI wave, Milliman's technology leaders map how AI could transform hiring, actuarial modeling, and just about every other part of the insurance business — a conversation Tom still cites in his 2026 writing.</p>
+        </div>
+      </div>
+
+      <div class="entry milestone">
+        <div class="when"><b>Nov 2023</b>Microsoft Ignite<br>customer story + film</div>
+        <div class="what">
+          <span class="badge">Featured by Microsoft</span>
+          <h3><a href="https://customers.microsoft.com/en-gb/story/1702038069968225912-milliman-microsoft-fabric-insurance-us-en" target="_blank" rel="noopener">Milliman is enabling self-service actuarial modeling with Microsoft Fabric</a></h3>
+          <div class="meta">Customer story <span class="sep">/</span> Fabric GA launch</div>
+          <p>When Fabric went generally available at Ignite 2023, Microsoft chose Milliman — and Tom — as a flagship customer story, quoting him alongside leaders from ZEISS and EY in the GA announcement.</p>
+          <blockquote class="pull">"Microsoft Fabric would have been our choice from the beginning — had it only existed then."<small>— quoted in Microsoft's Fabric GA announcement</small></blockquote>
+          <div class="video"><iframe src="https://www.youtube.com/embed/mD4idezKMdw" title="Milliman enables self-service actuarial modeling with Microsoft Fabric" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+          <div class="vlabel">Microsoft customer film · Ignite 2023</div>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>Jan 2024</b>Milliman Insight<br>with Y.-T. Lee, V. Morales,<br>J. Brackett &amp; J. Long</div>
+        <div class="what">
+          <h3><a href="https://www.milliman.com/en/insight/an-actuary-guide-to-julia-use-cases-performance-benchmarking-insurance" target="_blank" rel="noopener">An actuary's guide to Julia: Use cases and performance benchmarking in insurance</a></h3>
+          <div class="meta">Research <span class="sep">/</span> Performance engineering</div>
+          <p>Hands-on benchmarking of the Julia language for actuarial workloads — how to balance development cost against runtime cost when building new products and tools. Classic Tom territory: high-performance computing in service of the domain expert.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 03 ============ -->
+  <section class="era">
+    <div class="era-head">
+      <span class="era-num">CH. 03</span>
+      <h2 class="era-title">Building OneLake</h2>
+      <span class="era-span">2025 – present · Microsoft</span>
+    </div>
+    <p class="era-intro">In 2025 Tom crossed over: from Fabric's most demanding customer to Principal Product Manager for OneLake itself — responsible for scale, performance, observability, and the APIs that make the lake AI-ready. The writing shifts from evaluating the bet to building it, and a personal Substack opens up the thinking behind the product. He's also a featured speaker at <a href="https://fabriccon.com/speaker-categories/273-tom-peplow" target="_blank" rel="noopener">FabCon</a>, the Microsoft Fabric Community Conference.</p>
+
+    <div class="entries">
+
+      <div class="entry">
+        <div class="when"><b>Jan 2026</b>Tom's Substack</div>
+        <div class="what">
+          <h3><a href="https://tpeplow.substack.com/p/the-product-mindset-survives-ai-why" target="_blank" rel="noopener">The Product Mindset Survives AI: Why Good People Still Win</a></h3>
+          <div class="meta">Essay <span class="sep">/</span> Leadership &amp; AI</div>
+          <p>Thirteen years of watching companies wrestle with buy-versus-build, distilled: technology choices don't determine outcomes — people and mindset do. Why AI agents succeed where outsourcing failed (they shorten cycle time instead of lengthening it), and why the AI revolution should mean doing <em>more</em>, not doing more with less.</p>
+          <blockquote class="pull">"The uncomfortable truth is that good people win."<small>— opening line</small></blockquote>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>Feb 2026</b>Tom's Substack</div>
+        <div class="what">
+          <h3><a href="https://tpeplow.substack.com/p/from-json-to-goat-building-a-cricket" target="_blank" rel="noopener">From JSON to GOAT: Building a Cricket Analytics Pipeline with AI, Fabric, and Zero Clicks</a></h3>
+          <div class="meta">Build log <span class="sep">/</span> AI-first data engineering</div>
+          <p>The most fun entry on this page: 21,000+ cricket match files and 10.2 million ball-by-ball deliveries turned into a production star-schema lakehouse, a version-controlled semantic model, and a defensible answer to "who's the greatest cricketer of all time?" — all from a single VS Code session, with an AI agent driving Fabric through MCP. No portal. No clicks.</p>
+          <blockquote class="pull">"10 million cricket deliveries into a pub argument — without leaving VS Code."<small>— the subtitle says it all</small></blockquote>
+        </div>
+      </div>
+
+      <div class="entry milestone">
+        <div class="when"><b>Apr 2026</b>Microsoft Fabric<br>Updates Blog</div>
+        <div class="what">
+          <span class="badge">Product launch</span>
+          <h3><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Give-your-AI-agent-the-keys-to-OneLake-OneLake-MCP-Generally/ba-p/5172020" target="_blank" rel="noopener">Give your AI agent the keys to OneLake: OneLake MCP (Generally Available)</a></h3>
+          <div class="meta">Announcement <span class="sep">/</span> Agent-driven data</div>
+          <p>The GA announcement for OneLake's MCP tools — 19 commands that let AI agents browse, read, and reason over an entire enterprise data estate under the user's own identity and permissions. The post opens with a demo of an agent documenting a database of 92,000 UK property transactions from a single natural-language request.</p>
+          <blockquote class="pull">"One prompt. No code. No clicks."<small>— from the announcement</small></blockquote>
+          <figure>
+            <img src="https://community.fabric.microsoft.com/t5/image/serverpage/image-id/1335440iD84F22151BB0F747/image-size/large?v=v2&amp;px=999" alt="An AI agent documenting a mirrored database in OneLake from a single prompt" loading="lazy" onerror="this.parentElement.style.display='none'">
+            <figcaption>An AI agent documents an open mirrored database in OneLake — workspace, schema, storage, and health — from one prompt.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>2026</b>Microsoft Fabric<br>Updates Blog</div>
+        <div class="what">
+          <h3><a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Gain-End-to-End-Visibility-into-Data-Activity-Using-OneLake/ba-p/5172537" target="_blank" rel="noopener">Gain End-to-End Visibility into Data Activity Using OneLake diagnostics</a></h3>
+          <div class="meta">Announcement <span class="sep">/</span> Observability</div>
+          <p>Launching OneLake diagnostics — end-to-end visibility into data activity across the estate, so customers can see who touched what, when, and how. Observability and compliance are the heart of Tom's current charter, and this release is that charter shipping.</p>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="when"><b>May 2026</b>Tom's Substack</div>
+        <div class="what">
+          <h3><a href="https://tpeplow.substack.com/p/domain-specific-languages-in-the" target="_blank" rel="noopener">Domain-Specific Languages in the Age of AI</a></h3>
+          <div class="meta">Essay <span class="sep">/</span> The six-year callback</div>
+          <p>The bookend to the 2020 <em>Actuarial systems evolution</em> piece, and arguably the best single essay here. DSLs proved that domain experts could be computationally powerful without becoming software engineers — and AI has now taken that idea to its logical conclusion, for everyone. The moat was never the syntax; it's the accumulated domain knowledge, the data, and the trust.</p>
+          <blockquote class="pull">"What DSLs did for actuaries, AI now does for the world."<small>— the essay's thesis</small></blockquote>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <span class="name">Tom Peplow</span>
+      <nav>
+        <a href="mailto:tom.peplow@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/tpeplow/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://tpeplow.substack.com" target="_blank" rel="noopener">Substack</a>
+        <a href="https://fabriccon.com/speaker-categories/273-tom-peplow" target="_blank" rel="noopener">FabCon speaker</a>
+        <a href="https://github.com/tpeplow" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p>Principal Product Manager, Microsoft OneLake · Seattle, WA · Compiled July 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
